@@ -2,7 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-
+import { colors } from '../../theme';
 type Entry = {
     id: string;
     date: string;
@@ -113,7 +113,7 @@ export default function JournalScreen() {
             <TextInput
                 style={styles.titleInput}
                 placeholder="Title (optional)"
-                placeholderTextColor="#888"
+                placeholderTextColor={colors.muted}
                 value={title}
                 onChangeText={setTitle}
             />
@@ -121,7 +121,7 @@ export default function JournalScreen() {
             <TextInput
                 style={styles.bodyInput}
                 placeholder="What's on your heart today?"
-                placeholderTextColor="#888"
+                placeholderTextColor={colors.muted}
                 value={body}
                 onChangeText={setBody}
                 multiline
@@ -163,7 +163,7 @@ export default function JournalScreen() {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#25292e',
+        backgroundColor: colors.background,
     },
     content: {
         padding: 20,
@@ -171,18 +171,18 @@ const styles = StyleSheet.create({
         paddingBottom: 40,
     },
     date: {
-        color: '#fff',
+        color: colors.text,
         fontSize: 18,
         marginBottom: 8,
     },
     prompt: {
-        color: '#ffd33d',
+        color: colors.accent,
         fontSize: 16,
         fontStyle: 'italic',
         marginBottom: 20,
     },
     moodQuestion: {
-        color: '#ddd',
+        color: colors.text,
         fontSize: 14,
         marginBottom: 8,
     },
@@ -193,82 +193,83 @@ const styles = StyleSheet.create({
     },
     moodButton: {
         borderWidth: 1,
-        borderColor: '#444',
+        borderColor: colors.border,
         borderRadius: 12,
         paddingVertical: 8,
         paddingHorizontal: 10,
     },
     moodSelected: {
-        borderColor: '#ffd33d',
-        backgroundColor: '#3a3f45',
+        borderColor: colors.accent,
+        backgroundColor: colors.selectedFill,
     },
     moodEmoji: {
         fontSize: 22,
     },
     moodLabel: {
-        color: '#ffd33d',
+        color: colors.accent,
         fontSize: 14,
         marginTop: 8,
     },
     titleInput: {
-        color: '#fff',
+        color: colors.text,
         fontSize: 20,
         borderBottomWidth: 1,
-        borderBottomColor: '#444',
+        borderBottomColor: colors.border,
         paddingVertical: 8,
         marginBottom: 16,
         marginTop: 16,
     },
     bodyInput: {
-        color: '#fff',
+        color: colors.text,
         fontSize: 16,
         height: 140,
         borderWidth: 1,
-        borderColor: '#444',
+        borderColor: colors.border,
         borderRadius: 12,
         padding: 12,
     },
     saveButton: {
-        backgroundColor: '#ffd33d',
+        backgroundColor: colors.accent,
         borderRadius: 12,
         paddingVertical: 14,
         alignItems: 'center',
         marginTop: 16,
     },
     saveText: {
-        color: '#25292e',
+        color: colors.accentText,
         fontSize: 16,
         fontWeight: 'bold',
     },
     listHeading: {
-        color: '#fff',
+        color: colors.text,
         fontSize: 18,
         marginTop: 24,
         marginBottom: 12,
     },
     entryCard: {
+        backgroundColor: colors.card,
         borderWidth: 1,
-        borderColor: '#444',
+        borderColor: colors.border,
         borderRadius: 12,
         padding: 12,
         marginBottom: 12,
     },
     entryDate: {
-        color: '#aaa',
+        color: colors.muted,
         fontSize: 12,
         marginBottom: 4,
     },
     entryTitle: {
-        color: '#fff',
+        color: colors.text,
         fontSize: 16,
         fontWeight: 'bold',
         marginBottom: 4,
     },
     entryBody: {
-        color: '#ddd',
+        color: colors.text,
         fontSize: 14,
     },
     emptyText: {
-        color: '#888',
+        color: colors.muted,
     },
 });
